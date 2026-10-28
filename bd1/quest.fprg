@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="function block biy daalt"/>
+        <attribute name="authors" value="anari"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-10-28 11:30:43 PM"/>
+        <attribute name="created" value="YW5hcmk7UE9NRVVSTjsyMDI2LTEwLTI3OzA2OjIyOjI3IFBNOzIzNTY="/>
+        <attribute name="edited" value="YW5hcmk7UE9NRVVSTjsyMDI2LTEwLTI4OzExOjMwOjQzIFBNOzEwOzI1MDY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="n, i, plate, minutes, fee" type="Integer" array="False" size=""/>
+            <declare name="inH, inM, outH, outM" type="Integer" array="False" size=""/>
+            <declare name="totalFee, longestMin, longestPlate" type="Integer" array="False" size=""/>
+            <declare name="ok" type="Boolean" array="False" size=""/>
+            <assign variable="totalFee" expression="0"/>
+            <assign variable="longestMin" expression="0"/>
+            <assign variable="longestPlate" expression="0"/>
+            <output expression="&quot;=== PARKING FEE CALCULATOR ===&quot;" newline="True"/>
+            <do expression="n &lt; 5 Or n &gt; 10">
+                <output expression="&quot;How many cars (5-10): &quot;" newline="True"/>
+                <input variable="n"/>
+                <if expression="n &lt; 5 or n &gt; 10">
+                    <then>
+                        <output expression="&quot;Error! Enter 5 to 10.&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+            <output expression="&quot;No  Plate  In  Out  Minutes  Fee&quot;" newline="True"/>
+            <for variable="i" start="1" end="n" direction="inc" step="1">
+                <output expression="&quot;--- Car &quot; &amp; i" newline="True"/>
+                <do expression="plate &lt; 1000 Or plate &gt; 9999">
+                    <output expression="&quot;Plate (1000-9999): &quot;" newline="True"/>
+                    <input variable="plate"/>
+                    <if expression="plate &lt; 1000 Or plate &gt; 9999">
+                        <then>
+                            <output expression="&quot;Error! 4 digits.&quot;" newline="True"/>
+                        </then>
+                        <else/>
+                    </if>
+                </do>
+                <do expression="Not ok Or minutes &lt;= 0">
+                    <output expression="&quot;Entry time (hour minute): &quot;" newline="True"/>
+                    <input variable="inH"/>
+                    <input variable="inM"/>
+                    <output expression="&quot;Exit time (hour minute): &quot;" newline="True"/>
+                    <input variable="outH"/>
+                    <input variable="outM"/>
+                    <assign variable="minutes" expression="(outH * 60 + outM) - (inH * 60 + inM)"/>
+                    <assign variable="ok" expression="inH &gt;= 0 And inH &lt;= 23 And outH &gt;= 0 And outH &lt;= 23 And inM &gt;= 0 And inM &lt;= 59 And outM &gt;= 0 And outM &lt;= 59"/>
+                    <if expression="Not ok Or minutes &lt;= 0">
+                        <then>
+                            <output expression="&quot;Error! Check the times.&quot;" newline="True"/>
+                        </then>
+                        <else/>
+                    </if>
+                </do>
+                <assign variable="fee" expression="CalcFee(minutes)"/>
+                <assign variable="totalFee" expression="totalFee + fee"/>
+                <if expression="minutes &gt; longestMin">
+                    <then>
+                        <assign variable="longestMin" expression="minutes"/>
+                        <assign variable="longestPlate" expression="plate"/>
+                    </then>
+                    <else/>
+                </if>
+                <call expression="PrintRow(i, plate, inH, inM, outH, outM, minutes, fee)"/>
+            </for>
+            <output expression="&quot;Total income: &quot; &amp; totalFee" newline="True"/>
+            <output expression="&quot;Longest: plate &quot; &amp; longestPlate &amp; &quot;, &quot; &amp; longestMin &amp; &quot; min&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="CalcFee" type="Integer" variable="fee">
+        <parameters>
+            <parameter name="minutes" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="billable, fee" type="Integer" array="False" size=""/>
+            <if expression="minutes &lt;= 30">
+                <then>
+                    <assign variable="fee" expression="0"/>
+                </then>
+                <else>
+                    <assign variable="billable" expression="minutes - 30"/>
+                    <if expression="billable &lt;= 60">
+                        <then>
+                            <assign variable="fee" expression="1500"/>
+                        </then>
+                        <else>
+                            <if expression="billable &lt;= 180">
+                                <then>
+                                    <assign variable="fee" expression="3500"/>
+                                </then>
+                                <else>
+                                    <if expression="billable &lt;= 360">
+                                        <then>
+                                            <assign variable="fee" expression="6000"/>
+                                        </then>
+                                        <else>
+                                            <assign variable="fee" expression="9000"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="PrintRow" type="None" variable="">
+        <parameters>
+            <parameter name="i" type="Integer" array="False"/>
+            <parameter name="plate" type="Integer" array="False"/>
+            <parameter name="inH" type="Integer" array="False"/>
+            <parameter name="inM" type="Integer" array="False"/>
+            <parameter name="outH" type="Integer" array="False"/>
+            <parameter name="outM" type="Integer" array="False"/>
+            <parameter name="minutes" type="Integer" array="False"/>
+            <parameter name="fee" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <output expression="i &amp; &quot;  &quot; &amp; plate &amp; &quot;  &quot; &amp; inH &amp; &quot;:&quot; &amp; inM &amp; &quot;  &quot; &amp; outH &amp; &quot;:&quot; &amp; outM &amp; &quot;  &quot; &amp; minutes &amp; &quot;  &quot; &amp; fee" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
