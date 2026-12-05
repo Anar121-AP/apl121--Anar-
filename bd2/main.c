@@ -3,6 +3,7 @@
 
 #define MAX_CARS 100
 #define RATE 1000   // fee per hour in tugrik (change to your bd1 rate if you want)
+#define FILE_NAME "bd2/data/cars.txt"
 
 struct Car {
     char plate[20];
@@ -20,10 +21,12 @@ void addCar(struct Car cars[], int *count);
 void exitCar(struct Car cars[], int count);
 void searchCar(struct Car cars[], int count);
 void showAll(struct Car cars[], int count);
+void saveFile(struct Car cars[], int count);
+int loadFile(struct Car cars[]);
 
 int main(void) {
     struct Car cars[MAX_CARS];
-    int count = 0;
+    int count = loadFile(cars);
     int choice;
 
     do {
@@ -38,7 +41,7 @@ int main(void) {
             default: printf("Invalid choice, try again.\n");
         }
     } while (choice != 0);
-
+    saveFile(cars, count);
     return 0;
 }
 
@@ -178,4 +181,36 @@ void showAll(struct Car cars[], int count) {
             printf("left at %d:00 | fee: %d\n", cars[i].outHour, cars[i].fee);
         }
     }
+}
+
+// write every car as one line of text
+void saveFile(struct Car cars[], int count) {
+    FILE *fp = fopen(FILE_NAME, "w");
+    if (fp == NULL) {
+        printf("Could not save the file.\n");
+        return;
+    }
+    for (int i = 0; i < count; i++) {
+        fprintf(fp, "%s %d %d %d %d\n", cars[i].plate, cars[i].inHour,
+                cars[i].outHour, cars[i].fee, cars[i].parked);
+    }
+    fclose(fp);
+}
+
+// read the cars back, returns how many were loaded
+int loadFile(struct Car cars[]) {
+    FILE *fp = fopen(FILE_NAME, "r");
+    int count = 0;
+
+    if (fp == NULL) {
+        return 0;   // no file yet, start empty
+    }
+    while (count < MAX_CARS &&
+           fscanf(fp, "%19s %d %d %d %d", cars[count].plate,
+                  &cars[count].inHour, &cars[count].outHour,
+                  &cars[count].fee, &cars[count].parked) == 5) {
+        count++;
+    }
+    fclose(fp);
+    return count;
 }
