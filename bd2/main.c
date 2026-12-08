@@ -2,7 +2,7 @@
 #include <string.h>
 
 #define MAX_CARS 100
-#define RATE 1000   // fee per hour in tugrik (change to your bd1 rate if you want)
+#define RATE 1000   // fee per hour in tugrik 
 #define FILE_NAME "bd2/data/cars.txt"
 
 struct Car {
