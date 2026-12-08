@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="apl biy daalt"/>
+        <attribute name="authors" value="anari"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-08 08:12:45 PM"/>
+        <attribute name="created" value="YW5hcmk7UE9NRVVSTjsyMDI2LTEyLTA3OzExOjIxOjU0IFBNOzIzNTE="/>
+        <attribute name="edited" value="YW5hcmk7UE9NRVVSTjsyMDI2LTEyLTA4OzA4OjEyOjQ1IFBNOzc7MjQ3Mg=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="choice, count, idx, hour, i" type="Integer" array="False" size=""/>
+            <declare name="plate" type="String" array="False" size=""/>
+            <declare name="plates" type="String" array="True" size="100"/>
+            <declare name="inHours, fees, parked" type="Integer" array="True" size="100"/>
+            <assign variable="count" expression="0"/>
+            <do expression="choice != 0">
+                <output expression="&quot;1 Add  2 Exit  3 Search  4 Show  0 Quit&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <output expression="&quot;Plate?&quot;" newline="True"/>
+                        <input variable="plate"/>
+                        <output expression="&quot;Entry hour?&quot;" newline="True"/>
+                        <input variable="hour"/>
+                        <assign variable="plates[count]" expression="plate"/>
+                        <assign variable="inHours[count]" expression="hour"/>
+                        <assign variable="fees[count]" expression="0"/>
+                        <assign variable="parked[count]" expression="1"/>
+                        <assign variable="count" expression="count + 1"/>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="choice == 2">
+                    <then>
+                        <output expression="&quot;plate?&quot;" newline="True"/>
+                        <input variable="plate"/>
+                        <assign variable="idx" expression="findCar(plates, count, plate)"/>
+                        <if expression="idx == -1">
+                            <then>
+                                <output expression="&quot;Car not found&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Exit hour?&quot;" newline="True"/>
+                                <input variable="hour"/>
+                                <assign variable="fees[idx]" expression="(hour - inHours[idx]) * 1000"/>
+                                <assign variable="parked[idx]" expression="0"/>
+                                <output expression="&quot;Fee: &quot; &amp; fees[idx]" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="choice == 4">
+                    <then>
+                        <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                            <output expression="plates[i] &amp; &quot; in: &quot; &amp; inHours[i]" newline="True"/>
+                        </for>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="choice == 3">
+                    <then>
+                        <output expression="&quot;Plate?&quot;" newline="True"/>
+                        <input variable="plate"/>
+                        <assign variable="idx" expression="findCar(plates, count, plate)"/>
+                        <if expression="idx == -1">
+                            <then>
+                                <output expression="&quot;Car not found&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="plates[idx] &amp; &quot; in: &quot; &amp; inHours[idx]" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+        </body>
+    </function>
+    <function name="findCar" type="Integer" variable="found">
+        <parameters>
+            <parameter name="plates" type="String" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+            <parameter name="plate" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="found" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <assign variable="found" expression="-1"/>
+            <assign variable="i" expression="count - 1"/>
+            <while expression="i &gt;= 0 &amp;&amp; found == -1">
+                <if expression="plates[i] == plate">
+                    <then>
+                        <assign variable="found" expression="i"/>
+                    </then>
+                    <else/>
+                </if>
+                <assign variable="i" expression="i - 1"/>
+            </while>
+        </body>
+    </function>
+</flowgorithm>
