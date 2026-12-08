@@ -16,8 +16,11 @@ Rate: 1000 per hour, minimum 1 hour.
 | 8 | Wrong hour when adding | Choose 1, any plate, entry hour `abc` | "Invalid hour." and no crash | "Invalid hour." | Pass |
 | 9 | Exit hour before entry hour | Choose 2, plate `abc`, exit hour `5` | "Invalid hour (must be 13-23)." | "Invalid hour (must be 13-23)." | Pass |
 | 10 | Car exit and fee (menu 2) | Choose 2, plate `abc`, exit hour `16` | 3 hours, fee 3000 | "Car abc stayed 3 hour(s). Fee: 3000" | Pass |
+| 11 | Sort by fee (menu 5) | Choose 5 after cars have different fees (3000, 2000, 0, 0) | Cars listed from highest fee to lowest | Order shown: 1234УБА (3000), СЁО1231 (2000), 5678УНА (parked), abc (parked) | Pass |
+| 12 | Total income, recursion (menu 6) | Choose 6 | Total = sum of all fees (3000 + 2000 = 5000) | "Total income: 5000" | Pass |
 
 ## Notes
 - Tests 1-6 and 10 cover the menu options, search, and the fee calculation.
 - Tests 7-9 cover wrong input.
 - Test 4 shows that data is saved to the file and loaded again.
+- Tests 11-12 cover the sort (bubble sort) and the recursive total income.

@@ -17,7 +17,7 @@ Claude (Anthropic chatbot).
 - Give me example please.
 
 ## What I took and what I changed
-- first i asked claude to give me examples how should it look like, then i tried the examples tested it and after that i tried it myself changed the numbers names some of the codes i tried it many errors pop up tried to solve it myself made it more mess deleted it tried again.
+- first i asked claude to give me examples how should it look like, then i tried the examples tested it and after that i tried it myself changed the numbers names some of the codes i tried it many errors pop up tried to solve it myself made it more mess deleted it tried again and made it.
 -  ran and tested the program myself and wrote the real results in tests.md.
 
 ## What I learned
