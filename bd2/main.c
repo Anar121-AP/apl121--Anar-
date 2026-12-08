@@ -23,6 +23,8 @@ void searchCar(struct Car cars[], int count);
 void showAll(struct Car cars[], int count);
 void saveFile(struct Car cars[], int count);
 int loadFile(struct Car cars[]);
+void sortByFee(struct Car cars[], int count);
+int totalIncome(struct Car cars[], int n);
 
 int main(void) {
     struct Car cars[MAX_CARS];
@@ -37,6 +39,8 @@ int main(void) {
             case 2: exitCar(cars, count); break;
             case 3: searchCar(cars, count); break;
             case 4: showAll(cars, count); break;
+            case 5: sortByFee(cars, count); showAll(cars, count); break;
+            case 6: printf("Total income: %d\n", totalIncome(cars, count)); break;
             case 0: printf("Goodbye!\n"); break;
             default: printf("Invalid choice, try again.\n");
         }
@@ -68,6 +72,8 @@ void showMenu(void) {
     printf("2. Car exit (calculate fee)\n");
     printf("3. Search car by plate\n");
     printf("4. Show all cars\n");
+    printf("5. Sort by fee (high to low)\n");
+    printf("6. Total income\n");
     printf("0. Exit\n");
     printf("Choose: ");
 }
@@ -213,4 +219,25 @@ int loadFile(struct Car cars[]) {
     }
     fclose(fp);
     return count;
+}
+
+// bubble sort: highest fee first
+void sortByFee(struct Car cars[], int count) {
+    for (int i = 0; i < count - 1; i++) {
+        for (int j = 0; j < count - 1 - i; j++) {
+            if (cars[j].fee < cars[j + 1].fee) {
+                struct Car temp = cars[j];
+                cars[j] = cars[j + 1];
+                cars[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// recursion: sum of the fees of the first n cars
+int totalIncome(struct Car cars[], int n) {
+    if (n == 0) {
+        return 0;   // base case: no cars, no income
+    }
+    return cars[n - 1].fee + totalIncome(cars, n - 1);   // last car + the rest
 }
