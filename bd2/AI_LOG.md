@@ -7,7 +7,7 @@ Claude (Anthropic chatbot).
 - Explaining Git and GitHub problems (wrong account, push errors)
 - Getting example C code for the skeleton, search, exit with fee, and file saving, with explanations of each part
 - Asking whats wrong on the lines whether its rigth to write it there and asking why its not working
--
+
 
 ## Prompts (examples)
 - "Here I add file?" (GitHub README)
