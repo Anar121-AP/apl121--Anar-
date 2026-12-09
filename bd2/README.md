@@ -77,6 +77,4 @@ Rate: 1000 per hour, minimum 1 hour.
 - tests.md - 12 tests
 - data/cars.txt - sample data saved by the program
 - AI_LOG.md - AI use log
-
-## Video
-(link will be added after recording)
+- design.fprg, design.png - Flowgorithm chart of the main menu loop (options 1-4) and the search function findCar
